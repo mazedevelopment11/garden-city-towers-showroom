@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Garden City Towers Showroom</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<div class="app" id="app" data-view="attract">
+
+  <!-- ───────── Tower view ───────── -->
+  <section class="tower-view" id="towerView">
+    <div class="stage" id="stage">
+      <img class="stage-bg" src="assets/towers.jpg" alt="">
+      <div class="frame" id="frame">
+        <img class="photo" src="assets/towers.jpg" alt="Garden City Towers at dusk" draggable="false">
+        <svg class="overlay" id="overlay" viewBox="0 0 1024 1280" preserveAspectRatio="none"></svg>
+        <div class="callout" id="callout"></div>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <img class="logo" src="assets/logo-white.png" alt="Garden City">
+      <div class="topbar-title"><span>Garden City Towers</span><em>Sales Gallery</em></div>
+    </header>
+
+    <aside class="panel" id="panel">
+      <div class="tabs" id="towerTabs"></div>
+
+      <div class="floor-pick">
+        <div class="floor-readout">
+          <span class="eyebrow">Floor</span>
+          <strong id="floorNum">24</strong>
+          <span class="elev" id="floorElev"></span>
+        </div>
+        <div class="steppers">
+          <button class="step" id="floorUp" aria-label="Floor up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button class="step" id="floorDown" aria-label="Floor down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+        <div class="rail" id="rail"></div>
+      </div>
+
+      <div class="floor-summary" id="floorSummary"></div>
+
+      <div class="filters">
+        <span class="eyebrow">Highlight</span>
+        <div class="chips" id="filters"></div>
+      </div>
+
+      <button class="cta" id="exploreBtn">
+        <span>Explore this floor</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </aside>
+
+    <div class="attract" id="attract">
+      <div class="attract-inner">
+        <img src="assets/logo-white.png" alt="Garden City">
+        <h1>Garden City <i>Towers</i></h1>
+        <p>Twin 38-storey residences · 288 homes above the city</p>
+        <div class="touch"><span class="ring"></span>Touch anywhere to explore</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Floor view (3D) ───────── -->
+  <section class="floor-view" id="floorView">
+    <canvas id="floorCanvas"></canvas>
+    <div class="labels" id="labels"></div>
+
+    <header class="fv-top">
+      <button class="back" id="backBtn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span id="backLabel">Towers</span></button>
+      <nav class="crumbs" id="crumbs"></nav>
+      <button class="shortlist-btn" id="shortlistBtn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Shortlist</span><b id="shortlistCount">0</b></button>
+    </header>
+
+    <aside class="fv-left" id="fvLeft">
+      <div class="mini-tower" id="miniTower"></div>
+    </aside>
+
+    <aside class="fv-right" id="fvRight"></aside>
+
+    <div class="fv-tools" id="fvTools">
+      <button data-tool="status" class="on"><i class="dot"></i>Availability</button>
+      <button data-tool="night"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Evening</span></button>
+      <button data-tool="reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Reset view</button>
+    </div>
+
+    <div class="hint" id="hint">Drag to rotate · Pinch to zoom · Tap a residence</div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-card">
+      <header><h3>Shortlist</h3><button class="x" id="drawerClose" aria-label="Close">×</button></header>
+      <div id="drawerList"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
